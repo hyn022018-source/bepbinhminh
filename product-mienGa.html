@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miến Gà - Bếp Bình Minh</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        .product-detail {
+            padding-top: 100px;
+            padding-bottom: 60px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #FEFCF8 0%, #F5E6D3 100%);
+        }
+        
+        .product-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .product-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-image img {
+            width: 100%;
+            min-height: 450px;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-brown);
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            color: var(--dark-brown);
+            transform: translateX(-5px);
+        }
+        
+        .product-title {
+            font-size: 2.2rem;
+            color: var(--primary-brown);
+            margin-bottom: 1rem;
+        }
+        
+        .product-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--golden);
+            margin-bottom: 1.5rem;
+        }
+        
+        .product-description {
+            color: var(--dark-brown);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+        
+        .product-details {
+            background: #F5F5DC;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .product-details h4 {
+            color: var(--primary-brown);
+            margin-bottom: 1rem;
+        }
+        
+        .product-details ul {
+            list-style: none;
+        }
+        
+        .product-details li {
+            padding: 0.5rem 0;
+            color: var(--dark-brown);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .product-details li i {
+            color: var(--golden);
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 2rem;
+        }
+        
+        .quantity-selector label {
+            font-weight: 600;
+            color: var(--dark-brown);
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .qty-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--primary-brown);
+            background: white;
+            color: var(--primary-brown);
+            border-radius: 8px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .qty-btn:hover {
+            background: var(--primary-brown);
+            color: white;
+        }
+        
+        .qty-value {
+            font-size: 1.3rem;
+            font-weight: 600;
+            min-width: 40px;
+            text-align: center;
+        }
+        
+        .total-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--golden);
+            margin-bottom: 2rem;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: auto;
+        }
+        
+        .action-buttons .btn {
+            flex: 1;
+            padding: 16px 24px;
+        }
+        
+        @media (max-width: 768px) {
+            .product-card {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-image img {
+                min-height: 300px;
+            }
+            
+            .product-info {
+                padding: 2rem;
+            }
+            
+            .product-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>Bếp Bình Minh</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html#home">Trang chủ</a>
+                <a href="index.html#about">Giới thiệu</a>
+                <a href="index.html#menu">Menu</a>
+                <a href="index.html#booking">Đặt bàn</a>
+                <a href="index.html#contact">Liên hệ</a>
+            </nav>
+            <div class="nav-contact">
+                <span>
+                    <i class="fa-solid fa-phone-volume"></i>
+                    0902294697
+                </span>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail">
+        <div class="product-container">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="img/mienGa.png" alt="Miến gà">
+                </div>
+                <div class="product-info">
+                    <a href="index.html#menu" class="back-btn">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Quay lại menu
+                    </a>
+                    
+                    <h1 class="product-title">Miến Gà</h1>
+                    <div class="product-price">40.000đ</div>
+                    
+                    <p class="product-description">
+                        Miến gà là món ăn truyền thống được nhiều người yêu thích. Sợi miến làm từ bột dong bo, mềm mại và trong suốt. Thịt gà ta được xé phay mỏng, ướp gia vị vừa đủ. Nước dùng được nấu từ xương gà, tạo nên vị ngọt thanh, ấm áp. Món ăn được thêm nấm rơm, trứng cuộn hấp, hành lá và rau mùi thơm nồng.
+                    </p>
+                    
+                    <div class="product-details">
+                        <h4>Thành phần:</h4>
+                        <ul>
+                            <li><i class="fa-solid fa-check"></i> Sợi miến dong bo mềm mại</li>
+                            <li><i class="fa-solid fa-check"></i> Thịt gà ta xé phay</li>
+                            <li><i class="fa-solid fa-check"></i> Nấm rơm tươi ngon</li>
+                            <li><i class="fa-solid fa-check"></i> Trứng cuộn hấp</li>
+                            <li><i class="fa-solid fa-check"></i> Xương gà hầm nước dùng</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="quantity-selector">
+                        <label>Số lượng:</label>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" onclick="decreaseQty()">-</button>
+                            <span class="qty-value" id="qty">1</span>
+                            <button class="qty-btn" onclick="increaseQty()">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="total-price">
+                        Tổng: <span id="total">40.000đ</span>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <a href="#" class="btn btn-primary" onclick="addToCart('Miến Gà', 40000)">
+                            Đặt hàng
+                        </a>
+                        <a href="#booking" class="btn btn-secondary" style="background: var(--primary-brown); color: white;">
+                            <i class="fa-solid fa-phone"></i> Gọi đặt
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let quantity = 1;
+        const price = 40000;
+        
+        function increaseQty() {
+            quantity++;
+            document.getElementById('qty').textContent = quantity;
+            updateTotal();
+        }
+        
+        function decreaseQty() {
+            if (quantity > 1) {
+                quantity--;
+                document.getElementById('qty').textContent = quantity;
+                updateTotal();
+            }
+        }
+        
+        function updateTotal() {
+            const total = quantity * price;
+            document.getElementById('total').textContent = total.toLocaleString('vi-VN') + 'đ';
+        }
+        
+        function addToCart(productName, price) {
+            alert('Đã thêm ' + productName + ' vào giỏ hàng!\nSố lượng: ' + quantity + '\nTổng tiền: ' + (quantity * price).toLocaleString('vi-VN') + 'đ');
+        }
+    </script>
+</body>
+</html>
